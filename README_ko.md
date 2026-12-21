@@ -9,8 +9,8 @@
 [English](README.md) | **한국어**
 
 [![Maven Central](https://img.shields.io/maven-central/v/zone.ien.inputactions/inputactions?style=flat)](https://central.sonatype.com/artifact/zone.ien.inputactions/inputactions)
-[![Kotlin](https://img.shields.io/badge/Kotlin-2.4.21-blue?style=flat)](gradle/libs.versions.toml)
-[![Compose Multiplatform](https://img.shields.io/badge/Compose_Multiplatform-1.12.2-blue?style=flat)](gradle/libs.versions.toml)
+[![Kotlin](https://img.shields.io/badge/Kotlin-2.5.0-blue?style=flat)](gradle/libs.versions.toml)
+[![Compose Multiplatform](https://img.shields.io/badge/Compose_Multiplatform-1.13.0-blue?style=flat)](gradle/libs.versions.toml)
 [![Platforms](https://img.shields.io/badge/Platforms-iOS%20%7C%20Android%20%7C%20JVM%20%7C%20macOS%20%7C%20Wasm_JS-lightgrey?style=flat)](#platform-support)
 [![License](https://img.shields.io/badge/License-Apache_2.0-blue?style=flat)](LICENSE)
 
@@ -99,7 +99,7 @@ No-op 타깃은 공통 등록 동작을 유지하지만 툴바 항목을 표시�
 
 ## 설치
 
-Maven Central에서 확인된 배포 버전은 [`zone.ien.inputactions:inputactions:1.0.0`](https://central.sonatype.com/artifact/zone.ien.inputactions/inputactions/1.0.0)입니다. 현재 저장소의 [버전 카탈로그](gradle/libs.versions.toml)는 `1.0.1`을 선언하지만, 이는 소스 버전이며 Central 배포가 확인된 버전은 아닙니다.
+Maven Central의 최신 배포 버전은 [`zone.ien.inputactions:inputactions:1.0.1`](https://central.sonatype.com/artifact/zone.ien.inputactions/inputactions/1.0.1)입니다. 현재 소스 버전은 [버전 카탈로그](gradle/libs.versions.toml)에 선언된 `1.1.0`입니다.
 
 프로젝트에 저장소가 없다면 추가한 뒤 공통 모듈에 의존성을 선언하세요:
 
@@ -125,7 +125,7 @@ dependencyResolutionManagement {
 kotlin {
     sourceSets {
         commonMain.dependencies {
-            implementation("zone.ien.inputactions:inputactions:1.0.0")
+            implementation("zone.ien.inputactions:inputactions:1.0.1")
         }
     }
 }
@@ -136,7 +136,7 @@ Version Catalog를 사용할 수도 있습니다:
 ```toml
 # gradle/libs.versions.toml
 [versions]
-inputactions = "1.0.0"
+inputactions = "1.0.1"
 
 [libraries]
 inputactions = { module = "zone.ien.inputactions:inputactions", version.ref = "inputactions" }
@@ -151,7 +151,7 @@ commonMain.dependencies {
 **플랫폼 설정:** [빠른 시작](#quick-start)처럼 대상 UI를 `InputActionsHost`로 감싸세요. iOS에서 이 라이브러리를 위한 별도 SPM 패키지나 `MainViewController` 연동은 필요하지 않습니다. 앱의 일반적인 Compose Multiplatform 타깃은 기존 방식대로 설정합니다. 다른 타깃에서 호스트는 네이티브 액세서리 UI를 추가하지 않습니다.
 
 > [!IMPORTANT]
-> 현재 저장소의 빌드 버전은 Kotlin **2.4.21**, Compose Multiplatform **1.12.2**, AGP **9.3.1**, Gradle **9.5.1**, JDK **17**입니다. 이는 소비자 프로젝트에 대해 검증한 최소 호환 범위가 아닙니다. [호환성 및 제약 사항](#compatibility)을 확인하세요.
+> 현재 저장소의 빌드 버전은 Kotlin **2.5.0**, Compose Multiplatform **1.13.0**, AGP **9.4.1**, Gradle **9.8.1**, JDK **17**입니다. 이는 소비자 프로젝트에 대해 검증한 최소 호환 범위가 아닙니다. [호환성 및 제약 사항](#compatibility)을 확인하세요.
 
 <a id="quick-start"></a>
 
@@ -374,7 +374,7 @@ InputAction(
 
 ## 호환성 및 제약 사항
 
-- **빌드 기준:** [버전 카탈로그](gradle/libs.versions.toml), [라이브러리 빌드](library/build.gradle.kts), [Gradle Wrapper](gradle/wrapper/gradle-wrapper.properties)를 참고하세요. Android는 `minSdk 29`, `compileSdk 37`을 사용하며 샘플은 `targetSdk 37`을 사용합니다. JVM 컴파일 타깃은 Java 17입니다. 샘플 Xcode 프로젝트의 배포 타깃은 iOS **18.2**이며, 배포 라이브러리의 최소 지원 버전으로 검증된 값은 아닙니다.
+- **빌드 기준:** [버전 카탈로그](gradle/libs.versions.toml), [라이브러리 빌드](library/build.gradle.kts), [Gradle Wrapper](gradle/wrapper/gradle-wrapper.properties)를 참고하세요. Android는 `minSdk 29`, `compileSdk 37.2`을 사용하며 샘플은 `targetSdk 37`을 사용합니다. JVM 컴파일 타깃은 Java 17입니다. 샘플 Xcode 프로젝트의 배포 타깃은 iOS **18.2**이며, 배포 라이브러리의 최소 지원 버전으로 검증된 값은 아닙니다.
 - **Compose 연동:** iOS 구현은 공개 API이지만 실험적 상태인 `InterceptPlatformTextInput` 및 플랫폼 IME 옵션 API를 사용합니다. UIKit 뷰 계층 탐색, responder swizzling, 경쟁하는 숨김 `UITextField` 생성은 사용하지 않습니다. 임의의 Compose 버전과의 호환성을 보장하지 않습니다.
 - **입력 세션 경계:** 액세서리는 Compose가 플랫폼 입력 세션을 시작할 때 선택됩니다. 기존 툴바 항목은 갱신할 수 있지만, 같은 세션에서 액세서리가 없는 상태를 비어 있지 않은 액션으로 바꿀 때 새 액세서리 연결을 명시적으로 요청하지는 않습니다. 새 입력 세션이 필요할 수 있습니다.
 - **기존 사용자 정의 액세서리:** 라이브러리 액션이 활성화되면 요청의 기존 `inputAccessoryView`를 툴바로 대체하며, 사용자 정의 액세서리와 병합하지 않습니다. `inputView`를 포함해 명시적으로 복사하는 나머지 플랫폼 IME 설정은 전달합니다. 활성 액션이 없으면 원래 요청을 그대로 전달합니다.
@@ -386,7 +386,7 @@ InputAction(
 
 ## 개발
 
-JDK 17과 저장소의 Wrapper를 사용하세요. Android 작업에는 SDK 37이, iOS 빌드 및 테스트에는 macOS와 Xcode가 필요합니다.
+JDK 17과 저장소의 Wrapper를 사용하세요. Android 작업에는 SDK 37.2가 필요합니다. iOS 빌드 및 테스트에는 macOS와 Xcode가 필요합니다.
 
 <a id="development-build"></a>
 

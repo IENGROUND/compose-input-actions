@@ -13,7 +13,11 @@ kotlin {
 
     androidLibrary {
         namespace = "zone.ien.inputaction.example.shared"
-        compileSdk = libs.versions.android.compileSdk.get().toInt()
+        compileSdk {
+            version = release(libs.versions.android.compileSdk.get().toInt()) {
+                minorApiLevel = libs.versions.android.compileSdkMinor.get().toInt()
+            }
+        }
         minSdk = libs.versions.android.minSdk.get().toInt()
         androidResources {
             enable = true
@@ -51,7 +55,10 @@ kotlin {
             implementation(libs.lifecycle.runtime)
 
             implementation(libs.cmp.common)
-            implementation(libs.cmp.ui)
+            implementation("zone.ien.utils:cmp-ui:${libs.versions.ienlab.cmp.get()}") {
+                // 샘플은 현재 작업 트리의 :library를 사용합니다.
+                exclude(group = "zone.ien.inputactions")
+            }
 
             implementation(project(":library"))
         }
