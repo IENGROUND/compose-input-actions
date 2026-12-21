@@ -9,8 +9,8 @@ Native iOS keyboard toolbars for Compose text fields, with a shared Kotlin Multi
 **English** | [한국어](README_ko.md)
 
 [![Maven Central](https://img.shields.io/maven-central/v/zone.ien.inputactions/inputactions?style=flat)](https://central.sonatype.com/artifact/zone.ien.inputactions/inputactions)
-[![Kotlin](https://img.shields.io/badge/Kotlin-2.4.21-blue?style=flat)](gradle/libs.versions.toml)
-[![Compose Multiplatform](https://img.shields.io/badge/Compose_Multiplatform-1.12.2-blue?style=flat)](gradle/libs.versions.toml)
+[![Kotlin](https://img.shields.io/badge/Kotlin-2.5.0-blue?style=flat)](gradle/libs.versions.toml)
+[![Compose Multiplatform](https://img.shields.io/badge/Compose_Multiplatform-1.13.0-blue?style=flat)](gradle/libs.versions.toml)
 [![Platforms](https://img.shields.io/badge/Platforms-iOS%20%7C%20Android%20%7C%20JVM%20%7C%20macOS%20%7C%20Wasm_JS-lightgrey?style=flat)](#platform-support)
 [![License](https://img.shields.io/badge/License-Apache_2.0-blue?style=flat)](LICENSE)
 
@@ -99,7 +99,7 @@ This table describes the current implementation, not a device or accessibility c
 
 ## Installation
 
-The verified Maven Central release is [`zone.ien.inputactions:inputactions:1.0.0`](https://central.sonatype.com/artifact/zone.ien.inputactions/inputactions/1.0.0). The current checkout declares `1.0.1` in the [version catalog](gradle/libs.versions.toml); that is the source version, not a confirmed Central release.
+The latest Maven Central release is [`zone.ien.inputactions:inputactions:1.0.1`](https://central.sonatype.com/artifact/zone.ien.inputactions/inputactions/1.0.1). The current source version is `1.1.0` in the [version catalog](gradle/libs.versions.toml).
 
 Add the repositories if your project does not already declare them, then add the dependency to your shared module:
 
@@ -125,7 +125,7 @@ dependencyResolutionManagement {
 kotlin {
     sourceSets {
         commonMain.dependencies {
-            implementation("zone.ien.inputactions:inputactions:1.0.0")
+            implementation("zone.ien.inputactions:inputactions:1.0.1")
         }
     }
 }
@@ -136,7 +136,7 @@ Alternatively, use a Version Catalog:
 ```toml
 # gradle/libs.versions.toml
 [versions]
-inputactions = "1.0.0"
+inputactions = "1.0.1"
 
 [libraries]
 inputactions = { module = "zone.ien.inputactions:inputactions", version.ref = "inputactions" }
@@ -151,7 +151,7 @@ commonMain.dependencies {
 **Platform setup:** Place `InputActionsHost` around the relevant UI as shown in [Quick Start](#quick-start). This library requires no separate SPM package or custom `MainViewController` integration on iOS. Configure your application’s regular Compose Multiplatform targets as usual. On other targets the host adds no native accessory UI.
 
 > [!IMPORTANT]
-> The current checkout is configured with Kotlin **2.4.21**, Compose Multiplatform **1.12.2**, AGP **9.3.1**, Gradle **9.5.1**, and JDK **17**. These are repository build versions, not a tested minimum compatibility range for consumers. See [Compatibility & Limitations](#compatibility).
+> The current checkout is configured with Kotlin **2.5.0**, Compose Multiplatform **1.13.0**, AGP **9.4.1**, Gradle **9.8.1**, and JDK **17**. These are repository build versions, not a tested minimum compatibility range for consumers. See [Compatibility & Limitations](#compatibility).
 
 <a id="quick-start"></a>
 
@@ -374,7 +374,7 @@ Use a meaningful `title` on custom icon actions so UIKit can retain a human-read
 
 ## Compatibility & Limitations
 
-- **Build baseline:** See the [version catalog](gradle/libs.versions.toml), [library build](library/build.gradle.kts), and [Gradle wrapper](gradle/wrapper/gradle-wrapper.properties). Android uses `minSdk 29` and `compileSdk 37`; the sample uses `targetSdk 37`. JVM compilation targets Java 17. The sample’s Xcode project sets iOS **18.2** as its deployment target; this is not a verified minimum for the published library.
+- **Build baseline:** See the [version catalog](gradle/libs.versions.toml), [library build](library/build.gradle.kts), and [Gradle wrapper](gradle/wrapper/gradle-wrapper.properties). Android uses `minSdk 29` and `compileSdk 37.2`; the sample uses `targetSdk 37`. JVM compilation targets Java 17. The sample’s Xcode project sets iOS **18.2** as its deployment target; this is not a verified minimum for the published library.
 - **Compose integration:** The iOS implementation uses public but experimental `InterceptPlatformTextInput` / platform IME option APIs. It does not traverse UIKit view hierarchies, swizzle responders, or create a competing hidden `UITextField`. Compatibility with arbitrary Compose releases is not guaranteed.
 - **Input-session boundary:** The accessory is selected when Compose starts a platform input session. Existing toolbar items can be updated, but changing from no accessory to nonempty actions during the same session does not explicitly request a new accessory attachment. A new input session may be required.
 - **Existing custom accessory:** When library actions are active, the supplied toolbar replaces the request’s existing `inputAccessoryView`; it is not merged with a custom accessory. Other explicitly copied platform IME settings, including `inputView`, are forwarded. With no active actions, the original request is passed through.
@@ -386,7 +386,7 @@ Use a meaningful `title` on custom icon actions so UIKit can retain a human-read
 
 ## Development
 
-Use JDK 17 and the checked-in wrapper. Android tasks require SDK 37; iOS builds and tests require macOS and Xcode.
+Use JDK 17 and the checked-in wrapper. Android tasks require SDK 37.2; iOS builds and tests require macOS and Xcode.
 
 <a id="development-build"></a>
 
